@@ -232,6 +232,7 @@
         <a href="#rules" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium text-[#0f172a] hover:bg-slate-100">Правила</a>
         <a href="#connect" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium text-[#0f172a] hover:bg-slate-100">Подключение</a>
         <a href="#news" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium text-[#0f172a] hover:bg-slate-100">Новости</a>
+        <a href="#privacy" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100">Конфиденциальность</a>
         <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium text-[#0f172a] hover:bg-slate-100">FAQ</a>
       </div>
     </header>
@@ -324,6 +325,7 @@
             <a href="#connect" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#0f172a] shadow-sm">
               📲 Happ
             </a>
+            <a href="#privacy" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold">🔒 Конфиденциальность</a>
             <a href="#faq" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#0f172a] shadow-sm">
               ❓ FAQ
             </a>
@@ -1885,6 +1887,23 @@
         </div>
       </div>
     </section>
+    <section id="privacy" aria-labelledby="privacy-title" class="scroll-mt-24 py-12 sm:py-24 bg-white border-t border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="inline-block font-mono text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">🔒 Конфиденциальность</span>
+        <h2 id="privacy-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0f172a] mb-3">Политика конфиденциальности</h2>
+        <p class="text-sm text-slate-500 mb-6">Редакция от 11 декабря 2026 года</p>
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-50 to-blue-50 border border-emerald-200 p-5 sm:p-7 mb-5">
+          <h3 class="text-xl font-extrabold text-[#0f172a] mb-2">Ваш трафик — ваше личное дело</h3>
+          <p>Basicus не хранит IP-адреса пользователей, историю посещённых сайтов, журналы VPN-подключений и содержимое трафика. Basicus не передаёт эти данные третьим лицам.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-sm leading-relaxed">
+          <article class="rounded-2xl bg-slate-50 border border-slate-200 p-5"><h3 class="font-bold text-[#0f172a] mb-2">01. Работа сервиса</h3><p>Сетевые данные технически обрабатываются во время соединения для маршрутизации. При Split Tunneling часть трафика проходит напрямую через интернет-провайдера, вне туннеля Basicus.</p></article>
+          <article class="rounded-2xl bg-slate-50 border border-slate-200 p-5"><h3 class="font-bold text-[#0f172a] mb-2">02. Внешние сервисы</h3><p>Сайт использует GitHub Pages, Google Fonts и Tailwind CSS. Для подключения используются Happ и Telegram. Эти независимые сервисы могут обрабатывать данные по собственным политикам конфиденциальности. Посещаемые сайты также применяют собственные правила.</p></article>
+          <article class="rounded-2xl bg-slate-50 border border-slate-200 p-5"><h3 class="font-bold text-[#0f172a] mb-2">03. Поддержка</h3><p>При обращении через Telegram вы самостоятельно отправляете сообщение. Не отправляйте пароли и платёжные реквизиты. Переписка регулируется также правилами Telegram.</p></article>
+          <article class="rounded-2xl bg-slate-50 border border-slate-200 p-5"><h3 class="font-bold text-[#0f172a] mb-2">04. Вопросы и изменения</h3><p>По вопросам обработки данных, доступа, исправления или удаления сведений обратитесь в <a href="https://t.me/TechnikalBasicus99_bot" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold underline">поддержку Basicus</a>. Актуальная редакция политики публикуется здесь.</p></article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ================= ПОДВАЛ (FOOTER) ================= -->
@@ -1913,6 +1932,7 @@
         <span aria-hidden="true">↗</span>
       </a>
     </div>
+    <div class="text-center mt-4"><a href="#privacy" class="text-sm font-semibold text-blue-700 hover:underline">Политика конфиденциальности</a></div>
   </footer>
 
   <!-- ================= МОДАЛЬНОЕ ОКНО «КОНСТРУКТОР ТИКЕТА» ================= -->
