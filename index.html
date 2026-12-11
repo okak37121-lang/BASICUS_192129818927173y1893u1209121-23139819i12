@@ -137,6 +137,97 @@
       box-shadow: 0 1px 5px #0f172a40;
     }
   </style>
+  <style>
+    #winter-snow {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #winter-tools {
+      position: fixed;
+      z-index: 45;
+      top: max(4.5rem, calc(env(safe-area-inset-top) + 4rem));
+      right: max(.75rem, env(safe-area-inset-right));
+      width: min(20rem, calc(100vw - 1.5rem));
+      text-align: right;
+      pointer-events: none;
+    }
+    #winter-tools button, #winter-panel { pointer-events: auto; }
+    #winter-toggle, .winter-action {
+      min-height: 44px;
+      padding: .5rem .75rem;
+      border: 1px solid #bfdbfe;
+      border-radius: .75rem;
+      background: #fff;
+      color: #1e3a8a;
+      font: inherit;
+      font-size: .875rem;
+      font-weight: 700;
+    }
+    #winter-toggle {
+      color: #fff;
+      background: #1e3a8a;
+      border-color: #3b82f6;
+      box-shadow: 0 4px 16px #0f172a30;
+    }
+    .winter-shovel {
+      position: relative;
+      display: inline-block;
+      width: 7px;
+      height: 8px;
+      margin-right: 5px;
+      border-radius: 0 0 3px 3px;
+      background: #dbeafe;
+      transform: rotate(38deg);
+    }
+    .winter-shovel::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: calc(50% - 1px);
+      width: 2px;
+      height: 8px;
+      border-radius: 2px;
+      background: #dbeafe;
+    }
+    .winter-action:hover:not(:disabled) { background: #eff6ff; }
+    .winter-action:disabled { opacity: .48; }
+    #winter-panel {
+      margin-top: .5rem;
+      padding: .85rem;
+      max-height: calc(100dvh - 8.5rem);
+      overflow: auto;
+      border: 1px solid #bfdbfe;
+      border-radius: 1rem;
+      background: #f8fbff;
+      color: #0f172a;
+      text-align: left;
+      box-shadow: 0 10px 24px #0f172a25;
+    }
+    #winter-panel h2 { margin: 0; font-size: 1rem; font-weight: 800; }
+    #winter-scene {
+      display: grid;
+      place-items: center;
+      min-height: 4.5rem;
+      margin: .65rem 0;
+      border-radius: .75rem;
+      border-bottom: 5px solid white;
+      background: linear-gradient(#dbeafe, #eff6ff);
+      font-size: 2rem;
+      line-height: 1;
+    }
+    #winter-status { margin: .5rem 0; font-size: .8125rem; }
+    .winter-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+    #winter-clear { grid-column: 1 / -1; }
+    body.winter-on header { box-shadow: inset 0 -2px #bfdbfe, 0 2px 9px #2563eb12; }
+    body.winter-on footer { background-image: linear-gradient(#eff6ff, #f8fafc); }
+    @media (min-width: 768px) {
+      #winter-tools { top: 5.7rem; }
+    }
+  </style>
 </head>
 <body class="bg-[#f8fafc] text-[#334155] antialiased selection:bg-blue-100 selection:text-blue-900 pb-10 md:pb-0">
 
@@ -3114,6 +3205,120 @@
         });
       });
     });
+  </script>
+  <canvas id="winter-snow" aria-hidden="true"></canvas>
+  <div id="winter-tools">
+    <button id="winter-toggle" type="button" aria-expanded="false" aria-controls="winter-panel"><span class="winter-shovel" aria-hidden="true"></span> Лопата</button>
+    <section id="winter-panel" aria-labelledby="winter-title" hidden>
+      <h2 id="winter-title">Снежный двор Basicus</h2>
+      <div id="winter-scene" aria-hidden="true">❄️</div>
+      <p id="winter-status" role="status">Слепи три снежка, чтобы собрать снеговика.</p>
+      <div class="winter-actions">
+        <button id="winter-pack" class="winter-action" type="button">Слепить снежок</button>
+        <button id="winter-build" class="winter-action" type="button" disabled>Снеговик</button>
+        <button id="winter-clear" class="winter-action" type="button">Убрать снег</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const byId = (id) => document.getElementById(id);
+      const canvas = byId('winter-snow');
+      const ctx = canvas.getContext('2d');
+      const toggle = byId('winter-toggle');
+      const panel = byId('winter-panel');
+      const pack = byId('winter-pack');
+      const build = byId('winter-build');
+      const clear = byId('winter-clear');
+      const scene = byId('winter-scene');
+      const status = byId('winter-status');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let enabled = true;
+      let balls = 0;
+      let snowman = false;
+      let flakes = [];
+      let frame = 0;
+      let lastPaint = 0;
+
+      function paint(step) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const flake of flakes) {
+          flake.y = (flake.y + flake.speed * step) % canvas.height;
+          flake.x = (flake.x + flake.drift * step + canvas.width) % canvas.width;
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffffe6';
+          ctx.strokeStyle = '#7eb3e777';
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      function animate(now) {
+        if (now - lastPaint >= 32) {
+          paint(Math.min((now - lastPaint) / 33, 2));
+          lastPaint = now;
+        }
+        frame = requestAnimationFrame(animate);
+      }
+
+      function syncSnow() {
+        cancelAnimationFrame(frame);
+        document.body.classList.toggle('winter-on', enabled);
+        canvas.hidden = !enabled;
+        if (!enabled || !ctx || document.hidden) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        flakes = Array.from({ length: canvas.width < 768 ? 22 : 46 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: 1 + Math.random() * 2,
+          speed: .5 + Math.random() * 1.3,
+          drift: Math.random() - .5,
+        }));
+        paint(0);
+        if (!reduceMotion.matches) {
+          lastPaint = performance.now();
+          frame = requestAnimationFrame(animate);
+        }
+      }
+
+      function showPanel(open) {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+
+      function updateGame() {
+        pack.disabled = !enabled || snowman || balls === 3;
+        build.disabled = !enabled || snowman || balls < 3;
+        scene.textContent = !enabled ? '✨' : snowman ? '⛄' : '⚪'.repeat(balls) || '❄️';
+        status.textContent = !enabled ? 'Снег убран.' : snowman ? 'Снеговик готов!' :
+          balls === 3 ? 'Три снежка готовы. Собери снеговика!' :
+          balls ? `Снежки: ${balls} из 3.` : 'Слепи три снежка, чтобы собрать снеговика.';
+        clear.textContent = enabled ? 'Убрать снег' : 'Вернуть снег';
+      }
+
+      toggle.addEventListener('click', () => showPanel(panel.hidden));
+      byId('winter-tools').addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !panel.hidden) {
+          showPanel(false);
+          toggle.focus();
+        }
+      });
+      pack.addEventListener('click', () => { balls += 1; updateGame(); });
+      build.addEventListener('click', () => { snowman = true; updateGame(); });
+      clear.addEventListener('click', () => {
+        enabled = !enabled;
+        balls = 0;
+        snowman = false;
+        updateGame();
+        syncSnow();
+      });
+      window.addEventListener('resize', syncSnow);
+      document.addEventListener('visibilitychange', syncSnow);
+      reduceMotion.addEventListener('change', syncSnow);
+      syncSnow();
+    })();
   </script>
 </body>
 </html>
