@@ -1185,11 +1185,12 @@
 
           <!-- Соло (анонс) -->
           <article data-tgroup="personal" aria-labelledby="tariff-solo-title" class="tariff-card-item relative isolate overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 rounded-3xl p-5 sm:p-6 border border-blue-200 shadow-bento flex flex-col justify-between">
-            <div class="solo-tape" aria-hidden="true"></div>
+            <div id="solo-launch-tape" class="solo-tape" aria-hidden="true"></div>
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h3 id="tariff-solo-title" class="scroll-mt-24 text-lg font-bold text-[#0f172a]">Соло</h3>
                 <span id="solo-launch-badge" class="rounded-full bg-gradient-to-r from-[#2563eb] to-[#4f46e5] px-3 py-1 text-xs font-bold text-white shadow-sm">Скоро</span>
+                <button id="solo-launch-button" type="button" onclick="openOrderModal('Соло', 1)" hidden class="rounded-xl bg-gradient-to-r from-[#2563eb] to-[#4f46e5] px-3 py-2 text-sm font-bold text-white shadow-sm hover:opacity-90">Выбрать Соло</button>
               </div>
               <div class="mb-5 pb-5 border-b border-blue-100">
                 <span class="text-3xl font-extrabold text-[#0f172a] tabular-nums">129 ₽</span>
@@ -2061,6 +2062,9 @@
           <button type="button" data-plan="Базовый" onclick="setModalPlan('Базовый')" class="modal-plan-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-[#f8fafc] border-slate-200 text-[#334155]">
             Базовый<br><span class="font-mono text-[11px] font-semibold">100 ₽</span>
           </button>
+          <button type="button" id="solo-modal-option" data-plan="Соло" onclick="setModalPlan('Соло')" hidden class="modal-plan-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-[#f8fafc] border-slate-200 text-[#334155]">
+            Соло<br><span class="font-mono text-[11px] font-semibold">129 ₽</span>
+          </button>
           <button type="button" data-plan="Безлимит" onclick="setModalPlan('Безлимит')" class="modal-plan-btn py-2.5 px-2 rounded-xl text-xs font-bold border-2 transition bg-blue-50 border-[#2563eb] text-[#0f172a]">
             Безлимит<br><span class="font-mono text-[11px] font-bold text-[#2563eb]">150 ₽</span>
           </button>
@@ -2189,6 +2193,7 @@
       'Пробный': '0 ₽ / 7 дней',
       'Лайт': '60 ₽/мес',
       'Базовый': '100 ₽/мес',
+      'Соло': '129 ₽/мес',
       'Безлимит': '150 ₽/мес',
       'Семейный': '250 ₽/мес',
       'Максимум': '350 ₽/мес',
@@ -2198,6 +2203,7 @@
       'Пробный': 2,
       'Лайт': 1,
       'Базовый': 2,
+      'Соло': 1,
       'Безлимит': 3,
       'Семейный': 5,
       'Максимум': 8,
@@ -2805,7 +2811,7 @@
         modalPlan = 'Семейный';
       } else if (devCount === 3 && (planMaxDevicesMap[modalPlan] || 3) < 3) {
         modalPlan = 'Безлимит';
-      } else if (devCount === 2 && modalPlan === 'Лайт') {
+      } else if (devCount === 2 && (planMaxDevicesMap[modalPlan] || 3) < devCount) {
         modalPlan = 'Базовый';
       }
       refreshModalUI();
@@ -2990,6 +2996,9 @@
       const countdown = document.getElementById('solo-countdown');
       const launchDate = document.getElementById('solo-launch-date');
       const badge = document.getElementById('solo-launch-badge');
+      const button = document.getElementById('solo-launch-button');
+      const tape = document.getElementById('solo-launch-tape');
+      const modalOption = document.getElementById('solo-modal-option');
       const deadline = Date.parse(launchDate.dateTime);
       const units = [
         [countdown.querySelector('[data-solo-unit="days"]'), 86400, Infinity],
@@ -3002,7 +3011,10 @@
         const remaining = Math.ceil((deadline - Date.now()) / 1000);
         if (remaining <= 0) {
           countdown.hidden = true;
-          badge.textContent = 'Анонс';
+          badge.hidden = true;
+          button.hidden = false;
+          tape.hidden = true;
+          modalOption.hidden = false;
           return false;
         }
 
