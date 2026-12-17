@@ -364,12 +364,16 @@ textarea{resize:vertical;font-size:15px}
 @keyframes softFall{0%{transform:translate(0,-8px)}25%{transform:translate(var(--dx),25vh)}52%{transform:translate(calc(var(--dx)*-.45),52vh)}76%{transform:translate(calc(var(--dx)*.75),76vh)}100%{transform:translate(0,calc(100vh + 18px))}}
 @media(max-width:760px){#lightSnow i:nth-child(n+28){display:none}}
 @media(prefers-reduced-motion:reduce),print{#lightSnow{display:none}}
+#supportPause{background:#10282b;color:#e3f7f2;text-align:center;padding:12px 20px;font-size:15px;line-height:1.55;border-bottom:1px solid #285052}
+#supportPause strong,#pauseFooter,#pauseOrder{color:var(--sea)}
+#supportPause[hidden],#pauseFooter[hidden],#pauseOrder[hidden]{display:none}
 </style></head><body><header id="b-head"><div class="b-wrap"><a class="b-brand" href="#top" aria-label="Basicus — в начало"><svg viewBox="0 0 42 50" aria-hidden="true"><defs><linearGradient id="fold"><stop stop-color="#159883"/><stop offset=".72" stop-color="#66ffcb"/><stop offset="1" stop-color="#24b995"/></linearGradient></defs><path fill="#117465" d="M1 0L16 5V40L1 49Z"/><path fill="url(#fold)" d="M1 0L32 3Q49 8 37 25Q33 20 24 20L1 19Z"/><path fill="url(#fold)" d="M1 49Q0 30 14 29Q33 27 37 22Q48 38 32 43Z"/></svg>Basicus</a>
 <nav class="b-nav" aria-label="Основное меню"><a href="#routing">Как работает</a><a href="#tariffs">Тарифы</a><a href="#connect">Подключение</a><a href="#faq">FAQ</a></nav><div class="b-actions">
 <button class="bsOpen" aria-label="Поиск по сайту" title="Поиск (Ctrl + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg></button>
 <a id="openCabinet" aria-label="Личный кабинет в Telegram" href="https://t.me/XdX9D7_icTy_bot?start=cabinet" target="_blank" rel="noopener noreferrer"><span class="b-full">Личный&nbsp;</span>кабинет ↗</a>
 <button id="mobileMenuBtn" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu"><span id="menuIconOpen">☰</span><span class="hidden" id="menuIconClose">✕</span></button></div></div><div class="hidden" id="mobileMenu"><a class="mobile-nav-link" href="#routing">Как работает</a><a class="mobile-nav-link" href="#tariffs">Тарифы</a><a class="mobile-nav-link" href="#connect">Подключение</a><a class="mobile-nav-link" href="#faq">FAQ</a><a class="mobile-nav-link" href="#speed">Скорость</a><a class="mobile-nav-link" href="#rules">Правила</a><a class="mobile-nav-link" href="#news">Новости</a><a class="mobile-nav-link" href="#privacy">Конфиденциальность</a></div></header>
 <main id="top">
+<aside id="supportPause" hidden><strong>Поддержка временно недоступна.</strong> Наш специалист заболел. Вернёмся в понедельник, 21 декабря, в 16:00 МСК. Спасибо за понимание!</aside>
 <section id="cabinet"><svg class="b-wave" viewBox="0 0 1600 720" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="fib" gradientUnits="userSpaceOnUse" x1="270" y1="0" x2="1600" y2="250"><stop stop-color="#006c70" stop-opacity="0"/><stop offset=".29" stop-color="#14fbbc"/><stop offset=".56" stop-color="#62ffce"/><stop offset=".77" stop-color="#00d6fc"/><stop offset="1" stop-color="#1257ff"/></linearGradient>
 <filter id="aura" x="-15%" y="-25%" width="130%" height="150%"><feGaussianBlur stdDeviation="13"/></filter>
@@ -451,8 +455,8 @@ textarea{resize:vertical;font-size:15px}
 <footer id="b-foot"><div class="b-wrap"><div><a class="b-brand" href="#top" aria-label="Basicus — в начало"><svg viewBox="0 0 42 50" aria-hidden="true"><defs><linearGradient id="foldBottom"><stop stop-color="#159883"/><stop offset=".72" stop-color="#66ffcb"/><stop offset="1" stop-color="#24b995"/></linearGradient></defs><path fill="#117465" d="M1 0L16 5V40L1 49Z"/><path fill="url(#foldBottom)" d="M1 0L32 3Q49 8 37 25Q33 20 24 20L1 19Z"/><path fill="url(#foldBottom)" d="M1 49Q0 30 14 29Q33 27 37 22Q48 38 32 43Z"/></svg>Basicus</a><a href="#privacy">Политика конфиденциальности</a></div>
 <div><strong>Сервис</strong><a href="#rules">Правила</a><a href="#news">Новости</a><a href="#speed">Скорость узлов</a></div>
 <div><strong>Подключение</strong><a href="#tariffs">Тарифы</a><a href="#connect">Инструкции</a><a href="https://t.me/XdX9D7_icTy_bot?start=cabinet" target="_blank" rel="noopener noreferrer">Личный кабинет ↗</a></div>
-<div id="supportHours"><strong>Поддержка · МСК</strong><span>Пн–Пт &nbsp; 16:00–22:00</span><span>Сб–Вс &nbsp; 12:00–20:00</span><a href="https://t.me/TechnikalBasicus99_bot" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a></div></div></footer>
-<dialog id="order" aria-labelledby="orderTitle"><div class="row"><h3 id="orderTitle">Заявка на подключение</h3><button data-close aria-label="Закрыть">×</button></div>
+<div id="supportHours"><strong>Поддержка · МСК</strong><span id="pauseFooter" hidden>Вернёмся 21 декабря в 16:00 МСК</span><span>Пн–Пт &nbsp; 16:00–22:00</span><span>Сб–Вс &nbsp; 12:00–20:00</span><a href="https://t.me/TechnikalBasicus99_bot" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a></div></div></footer>
+<dialog id="order" aria-labelledby="orderTitle"><div class="row"><h3 id="orderTitle">Заявка на подключение</h3><button data-close aria-label="Закрыть">×</button></div><p id="pauseOrder" hidden>Заявку можно оставить сейчас. Начнём отвечать 21 декабря с 16:00 МСК.</p>
 <label for="planSelect">Тариф</label><select id="planSelect"></select>
 <label for="deviceSelect">Количество устройств</label><select id="deviceSelect"></select>
 <label for="message">Сообщение для поддержки</label><textarea id="message" rows="3" readonly></textarea>
@@ -587,8 +591,11 @@ function guide(i){
 $('os').replaceChildren(...guides.map((g,i)=>btn(g[0],()=>guide(i))));
 guide(/Android/.test(navigator.userAgent)?1:/Windows/.test(navigator.userAgent)?2:/Macintosh/.test(navigator.userAgent)?3:0);
 function hours(){
- const t=new Date(Date.now()+10800000),h=t.getUTCHours(),weekend=[0,6].includes(t.getUTCDay()),open=weekend?h>=12&&h<20:h>=16&&h<22;
- $('office').classList.toggle('online',open);$('office').textContent=open?'Сейчас рабочее время':'Сейчас вне графика'
+ const now=Date.now(), paused=now<Date.parse('2026-12-21T16:00:00+03:00');
+ const t=new Date(now+10800000),h=t.getUTCHours(),weekend=[0,6].includes(t.getUTCDay()),open=!paused&&(weekend?h>=12&&h<20:h>=16&&h<22);
+ for(const id of ['supportPause','pauseOrder','pauseFooter']) $(id).hidden=!paused;
+ $('office').classList.toggle('online',open);
+ $('office').textContent=paused?'Поддержка вернётся 21 декабря в 16:00 МСК':open?'Сейчас рабочее время':'Сейчас вне графика';
 }
 hours();setInterval(hours,30000);
 const entries=[];
