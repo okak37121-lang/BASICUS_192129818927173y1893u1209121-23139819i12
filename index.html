@@ -375,6 +375,10 @@ textarea{resize:vertical;font-size:15px}
 .plan[data-plan="Базовый-расширенный"] strong{min-width:0;overflow-wrap:anywhere;display:block;padding:9px 0;line-height:1.28}
 .plan .winterLimit{font-size:12px;margin:5px 0;line-height:1.5}
 #planTitle{min-width:0;overflow-wrap:anywhere}#planCost{white-space:nowrap}#planSelect{min-width:0;max-width:100%}
+@media (max-width:860px), (pointer:coarse) and (hover:none) {
+ #cabinet .b-wave .wave-layer{animation:none!important;transform:none!important}
+ #cabinet #motionSwitch{display:none!important}
+}
 </style></head><body><header id="b-head"><div class="b-wrap"><a class="b-brand" href="#top" aria-label="Basicus — в начало"><svg viewBox="0 0 42 50" aria-hidden="true"><defs><linearGradient id="fold"><stop stop-color="#159883"/><stop offset=".72" stop-color="#66ffcb"/><stop offset="1" stop-color="#24b995"/></linearGradient></defs><path fill="#117465" d="M1 0L16 5V40L1 49Z"/><path fill="url(#fold)" d="M1 0L32 3Q49 8 37 25Q33 20 24 20L1 19Z"/><path fill="url(#fold)" d="M1 49Q0 30 14 29Q33 27 37 22Q48 38 32 43Z"/></svg>Basicus</a>
 <nav class="b-nav" aria-label="Основное меню"><a href="#routing">Как работает</a><a href="#tariffs">Тарифы</a><a href="#connect">Подключение</a><a href="#faq">FAQ</a></nav><div class="b-actions">
 <button class="bsOpen" aria-label="Поиск по сайту" title="Поиск (Ctrl + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg></button>
