@@ -367,6 +367,14 @@ textarea{resize:vertical;font-size:15px}
 #supportPause{background:#10282b;color:#e3f7f2;text-align:center;padding:12px 20px;font-size:15px;line-height:1.55;border-bottom:1px solid #285052}
 #supportPause strong,#pauseFooter,#pauseOrder{color:var(--sea)}
 #supportPause[hidden],#pauseFooter[hidden],#pauseOrder[hidden]{display:none}
+#news article{padding:16px 0;border-top:1px solid var(--edge)}
+#news article p{margin:0}#news strong{color:var(--text)}
+.winterLimit{color:var(--sea);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;font-weight:700}
+#winterApply{display:inline-block;margin-top:12px;padding:8px 14px;border:1px solid var(--sea);border-radius:9px;color:var(--sea)}
+#winterApply[hidden],#winterNote[hidden]{display:none}
+.plan[data-plan="Базовый-расширенный"] strong{min-width:0;overflow-wrap:anywhere;display:block;padding:9px 0;line-height:1.28}
+.plan .winterLimit{font-size:12px;margin:5px 0;line-height:1.5}
+#planTitle{min-width:0;overflow-wrap:anywhere}#planCost{white-space:nowrap}#planSelect{min-width:0;max-width:100%}
 </style></head><body><header id="b-head"><div class="b-wrap"><a class="b-brand" href="#top" aria-label="Basicus — в начало"><svg viewBox="0 0 42 50" aria-hidden="true"><defs><linearGradient id="fold"><stop stop-color="#159883"/><stop offset=".72" stop-color="#66ffcb"/><stop offset="1" stop-color="#24b995"/></linearGradient></defs><path fill="#117465" d="M1 0L16 5V40L1 49Z"/><path fill="url(#fold)" d="M1 0L32 3Q49 8 37 25Q33 20 24 20L1 19Z"/><path fill="url(#fold)" d="M1 49Q0 30 14 29Q33 27 37 22Q48 38 32 43Z"/></svg>Basicus</a>
 <nav class="b-nav" aria-label="Основное меню"><a href="#routing">Как работает</a><a href="#tariffs">Тарифы</a><a href="#connect">Подключение</a><a href="#faq">FAQ</a></nav><div class="b-actions">
 <button class="bsOpen" aria-label="Поиск по сайту" title="Поиск (Ctrl + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg></button>
@@ -446,6 +454,8 @@ textarea{resize:vertical;font-size:15px}
 </div></div></section>
 <div class="b-wrap fine">
 <details id="news"><summary>Новости Basicus</summary>
+<article><b>17 декабря 2026</b><p><strong>Личный кабинет снова работает!</strong><br>У некоторых пользователей бот не мог проверить действующую подписку. Мы добавили резервную проверку. Если привязка не удалась, откройте <a href="https://t.me/XdX9D7_icTy_bot?start=cabinet" target="_blank" rel="noopener noreferrer">личный кабинет в Telegram ↗</a> и отправьте ссылку на подписку ещё раз в личный чат бота.</p></article>
+<article><b>17 декабря 2026</b><p><strong>Новый тариф «Базовый-расширенный»</strong><br>200 ГБ в месяц на два устройства за 200 ₽. <span id="winterStory">Заявки принимались до 28 февраля 2027 года включительно.</span><br><button type="button" id="winterApply" hidden>Оформить заявку ↗</button></p></article>
 <article><b>5 января 2027</b><p id="soloStory">В 00:00 МСК откроется тариф «Соло» для одного устройства с безлимитным трафиком за 129 ₽ в месяц.</p></article>
 <article><b>4 декабря 2026</b><p>Добавили раздельную маршрутизацию и обновили балансировку нагрузки на сервере в Нидерландах.</p></article>
 <article><b>3 декабря 2026</b><p>Запустили Basicus с основным узлом в Нидерландах и резервным подключением 4G/LTE.</p></article></details>
@@ -457,7 +467,7 @@ textarea{resize:vertical;font-size:15px}
 <div><strong>Подключение</strong><a href="#tariffs">Тарифы</a><a href="#connect">Инструкции</a><a href="https://t.me/XdX9D7_icTy_bot?start=cabinet" target="_blank" rel="noopener noreferrer">Личный кабинет ↗</a></div>
 <div id="supportHours"><strong>Поддержка · МСК</strong><span id="pauseFooter" hidden>Вернёмся 21 декабря в 16:00 МСК</span><span>Пн–Пт &nbsp; 16:00–22:00</span><span>Сб–Вс &nbsp; 12:00–20:00</span><a href="https://t.me/TechnikalBasicus99_bot" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a></div></div></footer>
 <dialog id="order" aria-labelledby="orderTitle"><div class="row"><h3 id="orderTitle">Заявка на подключение</h3><button data-close aria-label="Закрыть">×</button></div><p id="pauseOrder" hidden>Заявку можно оставить сейчас. Начнём отвечать 21 декабря с 16:00 МСК.</p>
-<label for="planSelect">Тариф</label><select id="planSelect"></select>
+<label for="planSelect">Тариф</label><select id="planSelect"></select><p hidden id="winterNote"><span class="winterLimit">ТОЛЬКО ДО КОНЦА ЗИМЫ</span><br>200 ГБ на два устройства. Заявки до 28 февраля 2027 года включительно (МСК).</p>
 <label for="deviceSelect">Количество устройств</label><select id="deviceSelect"></select>
 <label for="message">Сообщение для поддержки</label><textarea id="message" rows="3" readonly></textarea>
 <button id="copyMessage" class="mainbtn">Скопировать заявку</button>
@@ -497,12 +507,14 @@ function routes(){
  drawRoute(items[0])
 }
 $('service').oninput=routes;routes();
+const winterName='Базовый-расширенный',winterEnd=Date.parse('2027-03-01T00:00:00+03:00');
+const winterOpen=()=>Date.now()<winterEnd;
 const plans=[
- ['Пробный',0,2,0],['Лайт',60,1,20],['Базовый',100,2,50],['Соло',129,1,0],['Безлимит',150,3,0],['Семейный',250,5,0],['Максимум',350,8,0]
+ ['Пробный',0,2,0],['Лайт',60,1,20],['Базовый',100,2,50],['Соло',129,1,0],['Безлимит',150,3,0],...(winterOpen()?[[winterName,200,2,200]]:[]),['Семейный',250,5,0],['Максимум',350,8,0]
 ].map(([name,price,devices,gb])=>({name,price,devices,gb}));
 const launch=Date.parse('2027-01-05T00:00:00+03:00');
 let launched=false,chosen,orderPlan;
-const paid=()=>plans.filter(p=>p.price&&(launched||p.name!=='Соло'));
+const paid=()=>plans.filter(p=>p.price&&(p.name!==winterName||winterOpen())&&(launched||p.name!=='Соло'));
 const byName=name=>plans.find(p=>p.name===name);
 const traffic=p=>p.gb?p.gb+' ГБ':'Безлимит';
 const unit=n=>n===1?'устройство':n<5?'устройства':'устройств';
@@ -510,7 +522,7 @@ function buildPlans(){
  $('prices').replaceChildren(...paid().map(p=>{
  const b=btn('',()=>{ $('quantity').value=p.devices;$('unlimited').checked=!p.gb;recommend(p);if(matchMedia('(max-width:860px)').matches)$('picker').scrollIntoView({block:'nearest'}) });
  b.dataset.plan=p.name;
- b.innerHTML='<strong>'+p.name+(p.name==='Безлимит'?'<small>Популярный</small>':'')+'</strong><span>'+traffic(p)+'</span><span>'+(p.devices===1?'1':'до '+p.devices)+'</span><b>'+p.price+' ₽</b>';
+ b.innerHTML='<strong>'+p.name+(p.name===winterName?'<small class="winterLimit">ТОЛЬКО ДО КОНЦА ЗИМЫ</small>':p.name==='Безлимит'?'<small>Популярный</small>':'')+'</strong><span>'+traffic(p)+'</span><span>'+(p.devices===1?'1':'до '+p.devices)+'</span><b>'+p.price+' ₽</b>';
  b.className='plan';return b
  }));
  $('planSelect').replaceChildren(...[plans[0],...paid()].map(p=>new Option(p.name+' · '+p.price+' ₽'+(p.price?' в месяц':' за 7 дней'),p.name)));
@@ -523,8 +535,8 @@ function recommend(explicit){
  $('planTitle').textContent=chosen.name;
  $('planCost').textContent=chosen.price+' ₽/мес';
  $('suggest').textContent=explicit?'Ваш выбор':'Подходящий тариф';
- const extra=chosen.price>=150?'Полная фильтрация рекламы и приоритетная поддержка.':chosen.name==='Соло'?'Для одного устройства.':'Базовый фильтр рекламы.';
- $('planDetails').textContent=traffic(chosen)+' · '+(chosen.devices===1?'1 устройство':'до '+chosen.devices+' устройств')+'. '+extra+(n>=2&&chosen.devices>=5?' Если разделить на '+n+', получится '+(chosen.price/n).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽ на человека.':'');
+ const extra=chosen.name===winterName?'Заявки до 28 февраля 2027 года включительно (МСК).':chosen.price>=150?'Полная фильтрация рекламы и приоритетная поддержка.':chosen.name==='Соло'?'Для одного устройства.':'Базовый фильтр рекламы.';
+ $('planDetails').textContent=traffic(chosen)+' · '+(chosen.devices===1?'1 устройство':'до '+chosen.devices+' '+unit(chosen.devices))+'. '+extra+(n>=2&&chosen.devices>=5?' Если разделить на '+n+', получится '+(chosen.price/n).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽ на человека.':'');
  [...$('prices').children].forEach(b=>mark(b,b.dataset.plan===chosen.name));
 }
 function launchClock(){
@@ -547,10 +559,12 @@ function fillDevices(q){
 }
 function updateMessage(){
  const p=orderPlan;
- $('message').value='Basicus-Интернет. Тариф: '+p.name+' ('+p.price+(p.price?' ₽/мес':' ₽ / 7 дней')+'), устройств: '+$('deviceSelect').value+'.';
+ $('winterNote').hidden=p.name!==winterName;
+ $('message').value='Basicus-Интернет. Тариф: '+p.name+(p.name===winterName?' · 200 ГБ':'')+' ('+p.price+(p.price?' ₽/мес':' ₽ / 7 дней')+'), устройств: '+$('deviceSelect').value+'.';
  $('copyMessage').textContent='Скопировать заявку'
 }
 function openOrderModal(name,count){
+ if(name===winterName&&!winterOpen()){expireWinter();return}
  if(name==='Соло'&&!launched)return;
  $('planSelect').value=name;fillDevices(count);$('order').showModal()
 }
@@ -575,7 +589,7 @@ async function copyText(value,button){
  setTimeout(()=>$('note').hidden=true,2400)
  }
 }
-$('copyMessage').onclick=()=>copyText($('message').value,$('copyMessage'));
+$('copyMessage').onclick=()=>orderPlan?.name===winterName&&!winterOpen()?expireWinter():copyText($('message').value,$('copyMessage'));
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(b.dataset.copy,b));
 const guides=[
  ['iPhone / iPad','Установите Happ из App Store на iPhone или iPad.','Скопируйте ссылку. В Happ нажмите «+», добавьте её из буфера обмена и разрешите создание VPN-профиля.'],
@@ -607,7 +621,25 @@ add('Поддержка','faq','график помощь время');
 add('Как работает VPN','routing','сервисы банки маршруты split tunneling');
 add('Скорость канала','speed','4g lte резерв');
 for(const [i,g] of guides.entries())add(g[0]+' · Happ','connect','установка',()=>{guide(i);$('connect').scrollIntoView()});
+function expireWinter(){
+ if(winterOpen()||!byName(winterName))return;
+ plans.splice(plans.indexOf(byName(winterName)),1);
+ if(orderPlan?.name===winterName){$('order').close();$('message').value='';orderPlan=null}
+ $('winterApply').hidden=true;
+ $('winterStory').textContent='Приём заявок завершён 28 февраля 2027 года.';
+ buildPlans();recommend(chosen?.name===winterName?undefined:chosen);
+ for(let i=entries.length-1;i>=0;i--)if(entries[i].title.includes(winterName))entries.splice(i,1);
+ for(const e of entries)if(e.title==='Новости Basicus')e.words=$('news').textContent.toLowerCase();if($('finder')?.open)results()
+}
+if(byName(winterName)){
+ $('winterStory').innerHTML='<br><span class="winterLimit">ТОЛЬКО ДО КОНЦА ЗИМЫ</span><br>Принимаем заявки до 28 февраля 2027 года включительно (МСК).';
+ $('winterApply').hidden=false;
+ $('winterApply').onclick=()=>openOrderModal(winterName,2);
+ function checkWinter(){if(winterOpen())setTimeout(checkWinter,Math.max(1,Math.min(86400000,winterEnd-Date.now())));else expireWinter()}
+ checkWinter();document.addEventListener('visibilitychange',expireWinter)
+}
 for(const p of plans)add('Тариф «'+p.name+'»','tariffs',p.price+' ₽ '+traffic(p),()=>{
+ if(p.name===winterName&&!winterOpen())return expireWinter();
  if(!p.price)return openOrderModal(p.name,2);
  if(p.name==='Соло'&&!launched){$('soloHint').scrollIntoView({block:'center'});return}
  $('quantity').value=p.devices;$('unlimited').checked=!p.gb;recommend(p);$('picker').scrollIntoView({block:'center'})
